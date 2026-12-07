@@ -68,6 +68,17 @@ python -m streamlit run src/app.py
 
 Open the local URL Streamlit prints (default `http://localhost:8501`).
 
+## Deploy on Render
+
+Step-by-step instructions, env vars, and troubleshooting: **[`docs/deploy-render.md`](docs/deploy-render.md)**.
+
+Quick summary:
+
+1. Connect [build27sep](https://github.com/kratinmehrotra15-rgb/build27sep) on Render (Blueprint from `render.yaml` or manual Web Service).
+2. Set **`GROQ_API_KEY`** (secret) in the Render dashboard; optional **`HF_TOKEN`**.
+3. Use **Starter** plan (2 GB RAM) if the free tier OOMs when loading MiniLM.
+4. Build runs **`python -m src.ingest`** so `data/chroma/` exists on the server (not in Git).
+
 ## Ask from the terminal
 
 One question:

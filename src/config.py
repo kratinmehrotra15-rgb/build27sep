@@ -8,6 +8,14 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
+# Keep HF weights under data/ so Render build artifacts include the model cache.
+_HF_CACHE = ROOT / "data" / ".hf_cache"
+if not os.getenv("HF_HOME"):
+    _HF_CACHE.mkdir(parents=True, exist_ok=True)
+    os.environ.setdefault("HF_HOME", str(_HF_CACHE))
+    os.environ.setdefault("TRANSFORMERS_CACHE", str(_HF_CACHE))
+    os.environ.setdefault("SENTENCE_TRANSFORMERS_HOME", str(_HF_CACHE))
+
 SOURCES_CSV = ROOT / "data" / "sources.csv"
 CHROMA_DIR = ROOT / "data" / "chroma"
 COLLECTION_NAME = "hdfc_mf_faq"

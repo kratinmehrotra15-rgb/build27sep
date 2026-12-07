@@ -1,0 +1,30 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Connect repo: https://github.com/kratinmehrotra15-rgb/build27sep
+# After deploy: set GROQ_API_KEY (and optional HF_TOKEN) in the Render dashboard.
+
+services:
+  - type: web
+    name: hdfc-mf-rag
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt && python -m src.ingest
+    startCommand: >-
+      python -m streamlit run src/app.py
+      --server.port=$PORT
+      --server.address=0.0.0.0
+      --server.headless=true
+      --browser.gatherUsageStats=false
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: USE_LLM
+        value: "true"
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+        optional: true
