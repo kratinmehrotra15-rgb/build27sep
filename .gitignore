@@ -1,0 +1,8 @@
+data/chroma/
+data/chroma_staging*/
+data/chroma_backup*/
+data/_ingest_payload.pkl
+__pycache__/
+.venv/
+.env
+*.pyc
